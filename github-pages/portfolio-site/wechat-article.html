@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="童梦动画放映厅文章阅读页：在桌面端手机模型中独立滚动阅读真实公众号长图，真实手机端直接全宽阅读。"
+    />
+    <title>文章阅读 · 童梦动画放映厅</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c73a2e'/%3E%3Cpath d='M15 20h34v25H15z' fill='%23f1c64b' stroke='%2323252a' stroke-width='3'/%3E%3Cpath d='M23 28h18M23 35h13' stroke='%2323252a' stroke-width='3'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./site.css" />
+    <link rel="stylesheet" href="./wechat.css" />
+  </head>
+  <body class="wechat-project-page wechat-reader-page" data-page="wechat" data-article-theme="intermission">
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="site-brand" href="./index.html">
+        <span class="brand-monogram">XX</span>
+        <span><b>徐昕</b><small>XU XIN · PORTFOLIO 2026</small></span>
+      </a>
+      <div class="issue-meta">CHAPTER 04 / 04 · <b>童梦动画放映厅 / ARTICLE VIEW</b></div>
+      <a class="home-link" href="../index.html?final=1"><span>←</span> 返回作品集首页</a>
+    </header>
+
+    <nav class="chapter-nav" aria-label="作品集章节">
+      <a href="./intro.html" data-chapter="intro"><span>01</span>自我介绍</a>
+      <a href="./photography.html" data-chapter="photography"><span>02</span>摄影与平面</a>
+      <a href="./video-works.html" data-chapter="video"><span>03</span>视频作品</a>
+      <a href="./wechat.html" data-chapter="wechat"><span>04</span>公众号运营</a>
+    </nav>
+
+    <main class="reader-main" data-wechat-reader>
+      <div class="reader-shell">
+        <header class="reader-toolbar">
+          <a href="./wechat.html#now-showing" data-wechat-return>← BACK TO NOW SHOWING</a>
+          <span data-reader-issue>ARTICLE 01 / 08 · PLEASE STAND BY</span>
+          <a href="./wechat.html#now-showing" data-wechat-return>返回文章目录</a>
+        </header>
+
+        <div class="reader-stage">
+          <aside class="reader-info" data-reveal aria-live="polite">
+            <span class="reader-kicker" data-article-tag>特别栏目 / INTERMISSION</span>
+            <div class="reader-number" data-article-number>01</div>
+            <h1 data-article-title>小大人们别走开，休息一下，马上回来。</h1>
+            <p class="reader-lead" data-article-lead>以动画节目中场休息的方式，重新翻出少儿频道、主题曲和童年等待的记忆，是一篇带有互动趣味的特别栏目。</p>
+            <dl class="reader-meta">
+              <div><dt>COLUMN</dt><dd data-meta-tag>特别栏目</dd></div>
+              <div><dt>LONG IMAGE</dt><dd data-meta-size>1260 × 17892</dd></div>
+              <div><dt>VIEW</dt><dd data-meta-mode>PHONE SCROLL</dd></div>
+            </dl>
+            <div class="reader-controls">
+              <button type="button" data-article-prev>← PREV ARTICLE</button>
+              <button type="button" data-article-next>NEXT ARTICLE →</button>
+              <a href="./wechat.html#now-showing" data-wechat-return>返回目录 / NOW SHOWING</a>
+            </div>
+            <p class="reader-tip">在电脑端，请把鼠标放进入手机屏幕内滚动阅读完整长图。</p>
+          </aside>
+
+          <div class="phone-stage">
+            <div class="phone-device">
+              <img class="phone-frame-image" src="./assets/works/wechat/phone-frame.png" alt="" aria-hidden="true" />
+              <div class="phone-appbar" aria-hidden="true">
+                <span>‹</span>
+                <b>童梦动画放映厅</b>
+                <span>···</span>
+              </div>
+              <div
+                class="phone-screen-scroll is-loading"
+                data-phone-scroll
+                tabindex="0"
+                role="region"
+                aria-label="公众号文章长图阅读区域"
+              >
+                <div class="phone-loading" data-phone-loading>LOADING ORIGINAL ARTICLE...</div>
+                <img
+                  data-article-image
+                  src="./assets/works/wechat/articles/01.png"
+                  alt="《小大人们别走开，休息一下，马上回来。》公众号文章完整长图"
+                  width="1260"
+                  height="17892"
+                  decoding="async"
+                />
+              </div>
+              <div class="phone-home-indicator" aria-hidden="true"></div>
+            </div>
+            <div class="phone-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+            <p class="phone-scroll-hint">SCROLL INSIDE THE PHONE / 手机屏幕内独立滚动</p>
+          </div>
+        </div>
+
+        <nav class="reader-mobile-nav" aria-label="文章切换">
+          <button type="button" data-article-prev>← 上一篇文章</button>
+          <button type="button" data-article-next>下一篇文章 →</button>
+          <a href="./wechat.html#now-showing" data-wechat-return>返回 NOW SHOWING / 文章目录</a>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-title">童梦动画放映厅<small>CHILDHOOD ANIMATION CINEMA · XU XIN PORTFOLIO 2026</small></div>
+      <div class="footer-contact">CONTACT / 联系邮箱<a href="mailto:2675734425@qq.com">2675734425@qq.com</a></div>
+      <a class="footer-home" href="../index.html?final=1">← 返回作品集首页</a>
+    </footer>
+
+    <script src="./site.js"></script>
+    <script src="./wechat-ui.js"></script>
+    <script src="./wechat-reader.js"></script>
+  </body>
+</html>

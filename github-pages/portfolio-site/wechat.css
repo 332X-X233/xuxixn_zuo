@@ -1,0 +1,2344 @@
+/* 童梦动画放映厅 — retro animation cinema & editorial archive */
+
+body.wechat-project-page {
+  --cinema-cream: #f6ecd8;
+  --cinema-paper: #fff8e9;
+  --cinema-red: #c73a2e;
+  --cinema-yellow: #f1c64b;
+  --cinema-blue: #5ea9ca;
+  --cinema-green: #4f9664;
+  --cinema-ink: #23252a;
+  min-width: 320px;
+  background: var(--cinema-cream);
+  color: var(--cinema-ink);
+  opacity: 0;
+}
+
+body.wechat-project-page.is-loaded {
+  opacity: 1;
+}
+
+.wechat-project-page .film-grain {
+  opacity: 0.085;
+  mix-blend-mode: multiply;
+}
+
+.wechat-project-page .site-header {
+  border-top-color: var(--cinema-red);
+  border-bottom-color: rgba(35, 37, 42, 0.18);
+  background: rgba(255, 248, 233, 0.94);
+  box-shadow: 0 8px 28px rgba(109, 64, 37, 0.1);
+}
+
+.wechat-project-page .brand-monogram {
+  border-color: var(--cinema-red);
+  background: var(--cinema-red);
+  box-shadow: 4px 4px 0 rgba(241, 198, 75, 0.7);
+  color: #fff8e9;
+}
+
+.wechat-project-page .site-brand b {
+  color: #25262b;
+}
+
+.wechat-project-page .site-brand small,
+.wechat-project-page .issue-meta {
+  color: #766b5d;
+}
+
+.wechat-project-page .home-link {
+  border-bottom-color: rgba(35, 37, 42, 0.35);
+  color: #353238;
+}
+
+.wechat-project-page .home-link:hover {
+  border-color: var(--cinema-red);
+  color: var(--cinema-red);
+}
+
+.wechat-project-page .chapter-nav {
+  border-left-color: rgba(35, 37, 42, 0.22);
+}
+
+.wechat-project-page .chapter-nav a {
+  color: #716a61;
+}
+
+.wechat-project-page .chapter-nav a:hover,
+.wechat-project-page .chapter-nav a.is-active {
+  color: var(--cinema-red);
+}
+
+.wechat-project-page .chapter-nav a.is-active::before {
+  background: var(--cinema-red);
+}
+
+.wechat-project-page .site-footer {
+  margin: 0 5vw 0 clamp(78px, 8vw, 130px);
+  padding-right: 0;
+  padding-left: 0;
+  border-top-color: rgba(255, 255, 255, 0.15);
+  color: #f6eddf;
+}
+
+.wechat-project-page .footer-title,
+.wechat-project-page .footer-contact a {
+  color: #f5ecdf;
+}
+
+.wechat-project-page .footer-title small,
+.wechat-project-page .footer-contact {
+  color: #ac9c8e;
+}
+
+.wechat-project-page .footer-contact a {
+  border-bottom-color: rgba(255, 255, 255, 0.25);
+}
+
+.wechat-project-page .footer-home {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f5ecdf;
+}
+
+.wechat-main {
+  padding-top: 76px;
+  overflow: hidden;
+}
+
+/* 01 — Cinema entrance ------------------------------------------------------ */
+
+.cinema-hero {
+  position: relative;
+  display: grid;
+  min-height: calc(100svh - 76px);
+  grid-template-columns: minmax(0, 1.02fr) minmax(430px, 0.98fr);
+  gap: clamp(30px, 5vw, 84px);
+  align-items: center;
+  padding: clamp(72px, 9vh, 110px) 5vw 66px clamp(78px, 8vw, 130px);
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 76% 40%, rgba(94, 169, 202, 0.28), transparent 25rem),
+    radial-gradient(circle at 18% 12%, rgba(241, 198, 75, 0.3), transparent 25rem),
+    linear-gradient(145deg, #fbf2df 0%, #f4e6ca 52%, #f8edda 100%);
+}
+
+.cinema-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(199, 58, 46, 0.11) 1px, transparent 1.3px),
+    linear-gradient(90deg, rgba(35, 37, 42, 0.04) 1px, transparent 1px);
+  background-size: 18px 18px, 25% 100%;
+  content: "";
+  mask-image: linear-gradient(180deg, #000, transparent 82%);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 82%);
+  pointer-events: none;
+}
+
+.cinema-hero::after {
+  position: absolute;
+  z-index: -1;
+  top: 42px;
+  right: 3vw;
+  width: min(39vw, 540px);
+  aspect-ratio: 1;
+  border: 2px dashed rgba(199, 58, 46, 0.22);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.cinema-hero__copy {
+  position: relative;
+  z-index: 4;
+  min-width: 0;
+}
+
+.cinema-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+  padding: 6px 10px 4px;
+  border: 1px solid var(--cinema-red);
+  background: var(--cinema-red);
+  color: #fff7e8;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  transform: rotate(-1deg);
+}
+
+.cinema-hero h1 {
+  max-width: 760px;
+  margin: 26px 0 0;
+  color: #25252a;
+  font-family: "ZCOOL XiaoWei", "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(68px, 8vw, 132px);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: 0.045em;
+  text-wrap: balance;
+  text-shadow: 5px 5px 0 rgba(241, 198, 75, 0.75);
+}
+
+.cinema-hero__en {
+  margin: 19px 0 0;
+  color: var(--cinema-red);
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: clamp(18px, 2vw, 28px);
+  line-height: 1.3;
+  letter-spacing: 0.22em;
+}
+
+.cinema-hero__tagline {
+  max-width: 690px;
+  margin: 26px 0 0;
+  color: #373237;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(19px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.65;
+  letter-spacing: 0.055em;
+}
+
+.cinema-hero__intro {
+  max-width: 650px;
+  margin: 18px 0 0;
+  color: #655c53;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 13px;
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+}
+
+.cinema-enter {
+  display: inline-grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 2px 16px;
+  align-items: center;
+  margin-top: 31px;
+  padding: 14px 19px 13px;
+  border: 2px solid #27272b;
+  background: var(--cinema-yellow);
+  color: #27272b;
+  box-shadow: 6px 7px 0 #27272b;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.cinema-enter:hover,
+.cinema-enter:focus-visible {
+  background: #ffdc6c;
+  outline: 0;
+  box-shadow: 3px 4px 0 #27272b;
+  transform: translate(3px, 3px);
+}
+
+.cinema-enter span {
+  grid-row: 1 / span 2;
+  color: var(--cinema-red);
+  font-family: Georgia, serif;
+  font-size: 26px;
+}
+
+.cinema-enter b {
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+}
+
+.cinema-enter small {
+  color: #5f5145;
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.cinema-enter i {
+  grid-row: 1 / span 2;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-style: normal;
+}
+
+.cinema-art {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 620px);
+  aspect-ratio: 1 / 0.92;
+  justify-self: end;
+}
+
+.film-strip {
+  position: absolute;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 18px;
+  border-top: 8px dotted #f7e7c3;
+  border-bottom: 8px dotted #f7e7c3;
+  background: #29292d;
+  color: #f5d461;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+
+.film-strip--top {
+  top: 3%;
+  right: -16%;
+  left: -8%;
+  transform: rotate(-8deg);
+}
+
+.film-strip--bottom {
+  right: -12%;
+  bottom: 5%;
+  left: -5%;
+  transform: rotate(6deg);
+}
+
+.retro-tv {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: 82%;
+  height: 65%;
+  padding: 7% 6% 6%;
+  border: 3px solid #222328;
+  border-radius: 38px;
+  background: #e7a440;
+  box-shadow:
+    13px 14px 0 #25262b,
+    inset 0 0 0 7px rgba(255, 245, 215, 0.2);
+  transform: translate(-50%, -50%) rotate(-2deg);
+}
+
+.retro-tv::before,
+.retro-tv::after {
+  position: absolute;
+  top: -14%;
+  width: 3px;
+  height: 38%;
+  background: #292a2e;
+  content: "";
+  transform-origin: bottom;
+}
+
+.retro-tv::before {
+  left: 45%;
+  transform: rotate(-28deg);
+}
+
+.retro-tv::after {
+  right: 45%;
+  transform: rotate(29deg);
+}
+
+.tv-screen {
+  position: relative;
+  display: grid;
+  width: 74%;
+  height: 100%;
+  place-content: center;
+  justify-items: center;
+  overflow: hidden;
+  border: 8px solid #4a3426;
+  border-radius: 27px;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 60%, #f8d768 0deg 10deg, #f3bd4b 10deg 20deg),
+    var(--cinema-yellow);
+  color: #b8362d;
+  text-align: center;
+}
+
+.tv-screen::after {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(72, 36, 15, 0.12) 4px);
+  content: "";
+  pointer-events: none;
+}
+
+.tv-screen b {
+  position: relative;
+  z-index: 1;
+  font-family: "ZCOOL XiaoWei", "Noto Serif SC", serif;
+  font-size: clamp(25px, 3.4vw, 49px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.08em;
+}
+
+.tv-screen span {
+  position: relative;
+  z-index: 1;
+  margin-top: 12px;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.17em;
+}
+
+.tv-panel {
+  position: absolute;
+  top: 12%;
+  right: 4.2%;
+  display: flex;
+  width: 13%;
+  height: 76%;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-left: 2px solid rgba(48, 37, 28, 0.55);
+}
+
+.tv-panel i {
+  display: block;
+  width: 23px;
+  height: 23px;
+  border: 3px solid #493326;
+  border-radius: 50%;
+  background: #f5d46c;
+}
+
+.tv-panel i:nth-child(2) {
+  background: #c43b30;
+}
+
+.tv-speaker {
+  width: 26px;
+  flex: 1;
+  margin-top: 5px;
+  background: repeating-linear-gradient(0deg, #4b3427 0 3px, transparent 3px 8px);
+  opacity: 0.7;
+}
+
+.cinema-ticket {
+  position: absolute;
+  z-index: 4;
+  right: -2%;
+  bottom: 8%;
+  width: 190px;
+  padding: 14px 16px 12px;
+  border: 2px solid #25262a;
+  background: #fff6df;
+  color: #29282c;
+  box-shadow: 5px 6px 0 rgba(37, 38, 42, 0.25);
+  transform: rotate(8deg);
+}
+
+.cinema-ticket::before,
+.cinema-ticket::after {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #25262a;
+  border-radius: 50%;
+  background: #f4e6ca;
+  content: "";
+  transform: translateY(-50%);
+}
+
+.cinema-ticket::before {
+  left: -11px;
+}
+
+.cinema-ticket::after {
+  right: -11px;
+}
+
+.cinema-ticket span {
+  display: block;
+  color: var(--cinema-red);
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+
+.cinema-ticket b {
+  display: block;
+  margin-top: 5px;
+  font-family: "ZCOOL XiaoWei", "Noto Serif SC", serif;
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.cinema-ticket small {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 9px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(37, 38, 42, 0.45);
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+.cinema-marquee {
+  position: relative;
+  z-index: 8;
+  overflow: hidden;
+  border-top: 3px solid #25262a;
+  border-bottom: 3px solid #25262a;
+  background: var(--cinema-red);
+  color: #fff1d5;
+}
+
+.cinema-marquee__track {
+  display: flex;
+  width: max-content;
+  gap: 34px;
+  padding: 12px 0 10px;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  animation: wechat-marquee 26s linear infinite;
+}
+
+.cinema-marquee__track span::after {
+  margin-left: 34px;
+  color: var(--cinema-yellow);
+  content: "★";
+}
+
+@keyframes wechat-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* 02 — About the account ---------------------------------------------------- */
+
+.wechat-about {
+  position: relative;
+  padding: clamp(86px, 10vw, 138px) 5vw clamp(94px, 10vw, 150px) clamp(78px, 8vw, 130px);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.28), transparent 21rem),
+    var(--cinema-blue);
+  color: #20272c;
+}
+
+.wechat-section-head {
+  display: grid;
+  max-width: 1380px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 19px;
+  align-items: end;
+  margin: 0 auto clamp(42px, 5vw, 70px);
+  padding-bottom: 17px;
+  border-bottom: 2px solid #25272b;
+}
+
+.wechat-section-head__no {
+  color: var(--cinema-red);
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(47px, 5vw, 74px);
+  line-height: 0.8;
+}
+
+.wechat-section-head h2 {
+  margin: 0;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: clamp(43px, 5vw, 76px);
+  font-weight: 400;
+  line-height: 0.85;
+  letter-spacing: 0.035em;
+}
+
+.wechat-section-head h2 small {
+  display: block;
+  margin-top: 10px;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(17px, 1.7vw, 24px);
+  letter-spacing: 0.12em;
+}
+
+.wechat-section-head > span:last-child {
+  padding: 6px 9px 4px;
+  border: 1px solid #25272b;
+  background: var(--cinema-yellow);
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.17em;
+  transform: rotate(2deg);
+}
+
+.about-layout {
+  display: grid;
+  max-width: 1380px;
+  grid-template-columns: minmax(0, 1.16fr) minmax(270px, 0.64fr) minmax(220px, 0.42fr);
+  gap: clamp(24px, 4vw, 58px);
+  align-items: center;
+  margin: 0 auto;
+}
+
+.about-copy {
+  padding: clamp(28px, 4vw, 52px);
+  border: 2px solid #27282c;
+  background: var(--cinema-paper);
+  box-shadow: 10px 11px 0 rgba(37, 39, 43, 0.22);
+  transform: rotate(-0.6deg);
+}
+
+.about-copy > span {
+  color: var(--cinema-red);
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+}
+
+.about-copy p {
+  margin: 14px 0 0;
+  color: #373438;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 14px;
+  line-height: 2.05;
+  letter-spacing: 0.045em;
+}
+
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 26px;
+}
+
+.about-tags span {
+  padding: 8px 12px 6px;
+  border: 1px solid #28292d;
+  background: var(--cinema-yellow);
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+
+.about-tags span:nth-child(2) {
+  background: #efc5bd;
+  transform: rotate(-1.5deg);
+}
+
+.about-tags span:nth-child(3) {
+  background: #bcded3;
+  transform: rotate(1.4deg);
+}
+
+.about-art {
+  position: relative;
+  align-self: stretch;
+  min-height: 350px;
+}
+
+.about-projector {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1.15;
+  border: 3px solid #27282c;
+  border-radius: 30px 12px 12px 30px;
+  background:
+    linear-gradient(90deg, transparent 62%, #25262a 62% 91%, transparent 91%),
+    #f4d15d;
+  box-shadow: 8px 9px 0 rgba(37, 39, 43, 0.22);
+  transform: translate(-50%, -50%) rotate(2deg);
+}
+
+.about-projector::before {
+  position: absolute;
+  top: 50%;
+  right: -82%;
+  width: 86%;
+  height: 43%;
+  background: linear-gradient(90deg, rgba(255, 248, 220, 0.68), transparent);
+  clip-path: polygon(0 37%, 100% 0, 100% 100%, 0 63%);
+  content: "";
+  transform: translateY(-50%);
+  filter: blur(2px);
+  animation: projector-beam 3.4s ease-in-out infinite alternate;
+}
+
+.about-projector::after {
+  position: absolute;
+  top: 50%;
+  left: 24%;
+  width: 45%;
+  aspect-ratio: 1;
+  border: 8px solid #313136;
+  border-radius: 50%;
+  background: radial-gradient(circle, #77c7dc 0 31%, #25262a 32% 43%, #fff1c4 44% 57%, #25262a 58%);
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.reel-top {
+  position: absolute;
+  top: -23px;
+  left: 20%;
+  width: 72px;
+  aspect-ratio: 1;
+  border: 5px solid #27282c;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#27282c 0 14deg, transparent 14deg 45deg);
+  animation: reel-spin 8s linear infinite;
+}
+
+.about-qr {
+  margin: 0;
+  padding: 17px 17px 15px;
+  border: 2px solid #27282c;
+  background: #fffaf0;
+  box-shadow: 7px 8px 0 rgba(37, 39, 43, 0.2);
+  text-align: center;
+  transform: rotate(1.2deg);
+}
+
+.about-qr img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(35, 37, 42, 0.16);
+}
+
+.about-qr figcaption {
+  margin-top: 11px;
+  color: #3c3a3e;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 11px;
+  line-height: 1.65;
+  letter-spacing: 0.05em;
+}
+
+.about-qr figcaption b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--cinema-red);
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.17em;
+}
+
+@keyframes projector-beam {
+  from {
+    opacity: 0.55;
+    transform: translateY(-50%) scaleX(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scaleX(1.05);
+  }
+}
+
+@keyframes reel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 03 — Now showing programme ------------------------------------------------ */
+
+.now-showing {
+  position: relative;
+  padding: clamp(86px, 10vw, 138px) 5vw clamp(95px, 10vw, 150px) clamp(78px, 8vw, 130px);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(241, 198, 75, 0.26), transparent 24rem),
+    radial-gradient(circle at 93% 80%, rgba(94, 169, 202, 0.17), transparent 28rem),
+    #f4e9d5;
+  color: #24252a;
+}
+
+.now-showing .wechat-section-head {
+  margin-bottom: 22px;
+}
+
+.now-showing__lead {
+  max-width: 640px;
+  margin: 0 auto 43px;
+  color: #655d53;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 13px;
+  line-height: 1.85;
+  letter-spacing: 0.045em;
+  text-align: center;
+}
+
+.programme-grid {
+  display: grid;
+  max-width: 1380px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(25px, 3vw, 46px) clamp(16px, 2vw, 28px);
+  align-items: start;
+  margin: 0 auto;
+}
+
+.programme-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid #25262a;
+  background: #fff8e8;
+  color: #25262a;
+  box-shadow: 8px 9px 0 rgba(37, 38, 42, 0.2);
+  transition: transform 230ms cubic-bezier(0.2, 0.75, 0.2, 1), box-shadow 230ms ease;
+}
+
+.programme-card:hover,
+.programme-card:focus-visible {
+  z-index: 4;
+  outline: 0;
+  box-shadow: 12px 14px 0 rgba(37, 38, 42, 0.24);
+  transform: translate(-4px, -5px) rotate(-0.25deg);
+}
+
+.programme-card--1 {
+  display: grid;
+  grid-column: 1 / span 7;
+  grid-template-columns: 1.12fr 0.88fr;
+}
+
+.programme-card--2 {
+  grid-column: 8 / span 5;
+  margin-top: 64px;
+}
+
+.programme-card--3 {
+  grid-column: 1 / span 4;
+}
+
+.programme-card--4 {
+  grid-column: 5 / span 4;
+  margin-top: 54px;
+}
+
+.programme-card--5 {
+  grid-column: 9 / span 4;
+  margin-top: 8px;
+}
+
+.programme-card--6 {
+  grid-column: 1 / span 5;
+  margin-top: 22px;
+}
+
+.programme-card--7 {
+  grid-column: 6 / span 7;
+  margin-top: 62px;
+}
+
+.programme-card--8 {
+  display: grid;
+  grid-column: 1 / span 12;
+  grid-template-columns: 0.92fr 1.08fr;
+  margin-top: 30px;
+}
+
+.programme-card__cover {
+  position: relative;
+  min-height: 250px;
+  overflow: hidden;
+  border-bottom: 2px solid #25262a;
+  isolation: isolate;
+}
+
+.programme-card--1 .programme-card__cover,
+.programme-card--8 .programme-card__cover {
+  height: 100%;
+  min-height: 390px;
+  border-right: 2px solid #25262a;
+  border-bottom: 0;
+}
+
+.programme-card__copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(20px, 2.4vw, 32px);
+}
+
+.programme-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  align-items: center;
+  color: var(--cinema-red);
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.17em;
+}
+
+.programme-card__tags span {
+  padding: 4px 7px 2px;
+  border: 1px solid currentColor;
+}
+
+.programme-card__copy h3 {
+  margin: 15px 0 0;
+  font-family: "ZCOOL XiaoWei", "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(25px, 2.5vw, 38px);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: 0.045em;
+}
+
+.programme-card--1 .programme-card__copy h3,
+.programme-card--8 .programme-card__copy h3 {
+  font-size: clamp(31px, 3vw, 48px);
+}
+
+.programme-card__copy p {
+  margin: 14px 0 0;
+  color: #625b53;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 12px;
+  line-height: 1.85;
+  letter-spacing: 0.035em;
+}
+
+.programme-card__enter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(37, 38, 42, 0.28);
+  color: #2d2d31;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+}
+
+.programme-card__enter i {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-style: normal;
+  transition: transform 180ms ease;
+}
+
+.programme-card:hover .programme-card__enter i,
+.programme-card:focus-visible .programme-card__enter i {
+  transform: translateX(5px);
+}
+
+.programme-cover-no {
+  position: absolute;
+  z-index: 8;
+  top: 13px;
+  left: 13px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 2px solid #25262a;
+  border-radius: 50%;
+  background: #fff7e5;
+  color: #25262a;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 17px;
+}
+
+/* Cover 01 — intermission */
+.programme-card--1 .programme-card__cover {
+  background:
+    radial-gradient(circle at 15% 15%, #f6c84c 0 11%, transparent 11.5%),
+    radial-gradient(circle at 88% 82%, #ed916d 0 13%, transparent 13.5%),
+    radial-gradient(circle at 76% 14%, #88be7c 0 10%, transparent 10.5%),
+    #f8edce;
+}
+
+.intermission-art {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 76%;
+  min-height: 62%;
+  place-content: center;
+  justify-items: center;
+  border: 5px solid #25262a;
+  border-radius: 35px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 4px, rgba(80, 44, 21, 0.12) 5px),
+    var(--cinema-yellow);
+  box-shadow: 8px 8px 0 rgba(37, 38, 42, 0.2);
+  color: #a53129;
+  text-align: center;
+  transform: translate(-50%, -50%) rotate(-2deg);
+}
+
+.intermission-art::before,
+.intermission-art::after {
+  position: absolute;
+  top: -27%;
+  width: 4px;
+  height: 36%;
+  background: #29292d;
+  content: "";
+  transform-origin: bottom;
+}
+
+.intermission-art::before {
+  left: 44%;
+  transform: rotate(-28deg);
+}
+
+.intermission-art::after {
+  right: 44%;
+  transform: rotate(29deg);
+}
+
+.intermission-art b {
+  font-family: "ZCOOL XiaoWei", "Noto Serif SC", serif;
+  font-size: clamp(34px, 4vw, 59px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+}
+
+.intermission-art span {
+  margin-top: 14px;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+}
+
+/* Cover 02 — cats */
+.programme-card--2 .programme-card__cover {
+  background:
+    radial-gradient(circle at 14% 70%, rgba(255, 255, 255, 0.55) 0 11px, transparent 12px),
+    radial-gradient(circle at 82% 24%, rgba(255, 255, 255, 0.55) 0 13px, transparent 14px),
+    radial-gradient(circle at 88% 78%, rgba(255, 255, 255, 0.5) 0 9px, transparent 10px),
+    #f3cb4f;
+}
+
+.cat-art {
+  position: absolute;
+  z-index: 2;
+  inset: 13% 11% 10%;
+  border: 3px solid #2b2a2d;
+  border-radius: 47% 47% 38% 38%;
+  background: #fff8e8;
+  box-shadow: inset 0 0 0 8px rgba(218, 145, 60, 0.17);
+}
+
+.cat-art::before,
+.cat-art::after {
+  position: absolute;
+  top: -14%;
+  width: 28%;
+  height: 38%;
+  background: #fff8e8;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  content: "";
+}
+
+.cat-art::before {
+  left: 4%;
+}
+
+.cat-art::after {
+  right: 4%;
+}
+
+.cat-art b {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  color: #d78735;
+  font-family: "ZCOOL XiaoWei", "Noto Serif SC", serif;
+  font-size: clamp(34px, 3.8vw, 55px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.11em;
+  text-align: center;
+  transform: translate(-50%, -50%) rotate(-4deg);
+}
+
+/* Cover 03 — heroines */
+.programme-card--3 .programme-card__cover {
+  background:
+    radial-gradient(circle at 12% 18%, #ee8c7d 0 14%, transparent 14.5%),
+    radial-gradient(circle at 84% 74%, #668f65 0 17%, transparent 17.5%),
+    linear-gradient(150deg, #dfa3a8 0%, #d18d9a 52%, #5b4236 52.4%);
+}
+
+.heroine-art {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  color: #fff7e9;
+  text-align: center;
+}
+
+.heroine-art::before {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 36%;
+  height: 40%;
+  border-radius: 48% 48% 10% 10%;
+  background: #dea66d;
+  box-shadow: 0 0 0 13px #b84758;
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.heroine-art b {
+  position: relative;
+  z-index: 2;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 43px;
+  font-style: italic;
+  font-weight: 400;
+  text-shadow: 2px 2px 0 rgba(66, 35, 40, 0.26);
+  transform: rotate(-12deg);
+}
+
+.heroine-art span {
+  position: absolute;
+  bottom: 12%;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+}
+
+/* Cover 04 — magical girl */
+.programme-card--4 .programme-card__cover {
+  background:
+    radial-gradient(circle at 77% 30%, #e9a1c4 0 17%, rgba(234, 159, 196, 0.3) 18% 27%, transparent 28%),
+    linear-gradient(135deg, #0d0d0f, #27202a);
+}
+
+.magic-art {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  color: #efacd0;
+  text-align: center;
+}
+
+.magic-art::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 154px;
+  height: 154px;
+  border-radius: 50%;
+  background:
+    linear-gradient(90deg, transparent 48%, #efacd0 49% 51%, transparent 52%),
+    linear-gradient(0deg, transparent 48%, #efacd0 49% 51%, transparent 52%);
+  content: "";
+  opacity: 0.58;
+  transform: translate(-50%, -50%) rotate(12deg);
+}
+
+.magic-art b {
+  position: relative;
+  z-index: 2;
+  font-family: "ZCOOL XiaoWei", "Noto Serif SC", serif;
+  font-size: clamp(43px, 4vw, 60px);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-shadow: -2px 2px 0 #1d1d20;
+}
+
+.magic-art span {
+  position: relative;
+  z-index: 2;
+  margin-top: 25px;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.26em;
+}
+
+/* Cover 05 — 520 */
+.programme-card--5 .programme-card__cover {
+  background:
+    linear-gradient(90deg, rgba(186, 71, 56, 0.12) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(186, 71, 56, 0.12) 1px, transparent 1px),
+    #fff8e8;
+  background-size: 22px 22px;
+}
+
+.love-art {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  color: #bd493b;
+  text-align: center;
+}
+
+.love-art::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 142px;
+  height: 128px;
+  background: #be4b3d;
+  clip-path: path("M71 126 C14 86 0 53 17 22 C34 -5 62 3 71 30 C80 3 108 -5 125 22 C142 53 128 86 71 126Z");
+  content: "";
+  opacity: 0.88;
+  transform: translate(-50%, -45%) rotate(-4deg);
+}
+
+.love-art b {
+  position: relative;
+  z-index: 2;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: clamp(53px, 5vw, 78px);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: 0.03em;
+  text-shadow: 2px 2px 0 #fff8e8;
+}
+
+.love-art span {
+  position: relative;
+  z-index: 2;
+  margin-top: 18px;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 13px;
+  letter-spacing: 0.17em;
+}
+
+/* Cover 06 — partners */
+.programme-card--6 .programme-card__cover {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(243, 197, 76, 0.17), transparent 10rem),
+    #153c40;
+}
+
+.duo-art {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 11px;
+  align-items: center;
+  padding: 34px;
+}
+
+.duo-art::before {
+  height: 52%;
+  border: 2px solid #e7b26e;
+  background:
+    linear-gradient(90deg, transparent 0 15%, rgba(231, 178, 110, 0.75) 15% 85%, transparent 85%),
+    repeating-linear-gradient(0deg, #bc5e51 0 20px, #db6b79 20px 40px, #e595a4 40px 60px, #e9bc72 60px 80px);
+  content: "";
+}
+
+.duo-art div {
+  display: grid;
+  height: 68%;
+  place-content: center;
+  border: 2px solid #153c40;
+  background: #cfe0c8;
+  color: #be594c;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(18px, 1.9vw, 28px);
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.duo-art span {
+  position: absolute;
+  right: 30px;
+  bottom: 16px;
+  color: #7fa7a4;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 43px;
+  letter-spacing: 0.12em;
+}
+
+/* Cover 07 — Children's Day */
+.programme-card--7 .programme-card__cover {
+  background:
+    radial-gradient(circle at 12% 17%, #fff 0 16px, transparent 17px),
+    radial-gradient(circle at 86% 28%, #fff 0 14px, transparent 15px),
+    linear-gradient(180deg, #bde9f2 0 58%, #aade8c 58% 100%);
+}
+
+.family-art {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  color: #317fa1;
+  text-align: center;
+}
+
+.family-art::before,
+.family-art::after {
+  position: absolute;
+  bottom: 14%;
+  width: 74px;
+  height: 106px;
+  border: 3px solid #423e3a;
+  border-radius: 48% 48% 15% 15%;
+  background:
+    radial-gradient(circle at 50% 28%, #f2c7a3 0 20%, transparent 21%),
+    #e7a15c;
+  content: "";
+}
+
+.family-art::before {
+  left: 34%;
+  transform: rotate(-4deg);
+}
+
+.family-art::after {
+  right: 34%;
+  background:
+    radial-gradient(circle at 50% 28%, #f2c7a3 0 20%, transparent 21%),
+    #eac158;
+  transform: rotate(4deg);
+}
+
+.family-art b {
+  position: relative;
+  z-index: 2;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: clamp(44px, 4vw, 62px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.family-art span {
+  position: relative;
+  z-index: 2;
+  margin-top: 4px;
+  font-family: "ZCOOL XiaoWei", "Noto Serif SC", serif;
+  font-size: clamp(22px, 2vw, 30px);
+  letter-spacing: 0.08em;
+}
+
+/* Cover 08 — World Cup */
+.programme-card--8 .programme-card__cover {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 70px, transparent 70px 140px),
+    #65b543;
+}
+
+.worldcup-art {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  color: #161b13;
+  text-align: center;
+}
+
+.worldcup-art::before {
+  position: absolute;
+  top: 13%;
+  left: 9%;
+  width: 135px;
+  padding: 10px 14px 8px;
+  border: 2px solid #21231d;
+  background: #f3d34c;
+  content: "GO! WORLD CUP 2026";
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  transform: rotate(-9deg);
+}
+
+.worldcup-art::after {
+  position: absolute;
+  right: 10%;
+  bottom: 12%;
+  width: 112px;
+  height: 112px;
+  border: 4px solid #1d211a;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #242a20 0 14%, transparent 15%),
+    conic-gradient(from 15deg, #fff 0 14%, #252b21 14% 20%, #fff 20% 39%, #252b21 39% 46%, #fff 46% 64%, #252b21 64% 71%, #fff 71% 90%, #252b21 90%);
+  content: "";
+  transform: rotate(14deg);
+}
+
+.worldcup-art b {
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: clamp(68px, 7vw, 108px);
+  font-weight: 400;
+  line-height: 0.72;
+  letter-spacing: 0.04em;
+  text-shadow: 5px 5px 0 #f1cb43;
+}
+
+.worldcup-art span {
+  margin-top: 35px;
+  padding: 7px 11px 5px;
+  background: #252b21;
+  color: #f2d04d;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  transform: rotate(-2deg);
+}
+
+.programme-card--2 .programme-card__copy h3 {
+  font-size: clamp(26px, 2.5vw, 38px);
+}
+
+.programme-card--3 .programme-card__copy h3 {
+  font-size: clamp(25px, 2.1vw, 33px);
+}
+
+.programme-card--8 .programme-card__copy h3 {
+  line-height: 1.45;
+}
+
+.wechat-end {
+  padding: 55px 5vw 60px clamp(78px, 8vw, 130px);
+  border-top: 3px solid #24252a;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(199, 58, 46, 0.2), transparent 22rem),
+    #202126;
+  color: #f5ebdc;
+  text-align: center;
+}
+
+.wechat-end span {
+  color: #ad9d8c;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+}
+
+.wechat-end b {
+  display: block;
+  margin-top: 12px;
+  font-family: "ZCOOL XiaoWei", "Noto Serif SC", serif;
+  font-size: clamp(25px, 3vw, 43px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+/* Article reader ------------------------------------------------------------ */
+
+body.wechat-reader-page {
+  --reader-bg: #f3e7d2;
+  --reader-panel: #fff8e9;
+  --reader-ink: #26262b;
+  --reader-accent: #c73a2e;
+  --reader-secondary: #f1c64b;
+  --reader-pattern: rgba(199, 58, 46, 0.08);
+  background: var(--reader-bg);
+  color: var(--reader-ink);
+}
+
+body.wechat-reader-page[data-article-theme="intermission"] {
+  --reader-bg: #f7edce;
+  --reader-panel: #fff9e8;
+  --reader-accent: #c83a2f;
+  --reader-secondary: #f1c64b;
+  --reader-pattern: rgba(89, 139, 80, 0.16);
+}
+
+body.wechat-reader-page[data-article-theme="cats"] {
+  --reader-bg: #f3cf58;
+  --reader-panel: #fff7df;
+  --reader-accent: #d26735;
+  --reader-secondary: #fff0c1;
+  --reader-pattern: rgba(93, 55, 29, 0.1);
+}
+
+body.wechat-reader-page[data-article-theme="heroine"] {
+  --reader-bg: #dc9ca5;
+  --reader-panel: #fff2e5;
+  --reader-accent: #9e3d4d;
+  --reader-secondary: #678b69;
+  --reader-pattern: rgba(255, 248, 232, 0.23);
+}
+
+body.wechat-reader-page[data-article-theme="magic"] {
+  --reader-bg: #121115;
+  --reader-panel: #211b25;
+  --reader-ink: #f4eef1;
+  --reader-accent: #ef9fc4;
+  --reader-secondary: #8d6bb4;
+  --reader-pattern: rgba(239, 159, 196, 0.12);
+}
+
+body.wechat-reader-page[data-article-theme="love"] {
+  --reader-bg: #f3ead9;
+  --reader-panel: #fffaf0;
+  --reader-accent: #b94739;
+  --reader-secondary: #e7c5b6;
+  --reader-pattern: rgba(185, 71, 57, 0.12);
+}
+
+body.wechat-reader-page[data-article-theme="duo"] {
+  --reader-bg: #153d41;
+  --reader-panel: #1b4a4d;
+  --reader-ink: #f3ede2;
+  --reader-accent: #e08a7d;
+  --reader-secondary: #cfe0c8;
+  --reader-pattern: rgba(224, 138, 125, 0.11);
+}
+
+body.wechat-reader-page[data-article-theme="family"] {
+  --reader-bg: #bfe7ee;
+  --reader-panel: #f7fff7;
+  --reader-accent: #3482a1;
+  --reader-secondary: #a9dc8c;
+  --reader-pattern: rgba(52, 130, 161, 0.1);
+}
+
+body.wechat-reader-page[data-article-theme="worldcup"] {
+  --reader-bg: #63b548;
+  --reader-panel: #f6f2df;
+  --reader-accent: #d94837;
+  --reader-secondary: #f0ca42;
+  --reader-pattern: rgba(255, 255, 255, 0.11);
+}
+
+.wechat-reader-page .site-header {
+  background: rgba(255, 248, 233, 0.94);
+}
+
+.reader-main {
+  position: relative;
+  min-height: calc(100svh - 76px);
+  padding: 24px 5vw 76px clamp(78px, 8vw, 130px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 12%, var(--reader-pattern), transparent 28rem),
+    repeating-linear-gradient(0deg, var(--reader-pattern) 0 1px, transparent 1px 28px),
+    var(--reader-bg);
+  color: var(--reader-ink);
+}
+
+.reader-main::before {
+  position: absolute;
+  z-index: 0;
+  top: 17%;
+  left: 3%;
+  width: 360px;
+  aspect-ratio: 1;
+  border: 2px dashed var(--reader-accent);
+  border-radius: 50%;
+  content: "";
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.reader-shell {
+  position: relative;
+  z-index: 2;
+  max-width: 1380px;
+  margin: 0 auto;
+}
+
+.reader-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid currentColor;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+
+.reader-toolbar a {
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+  color: inherit;
+}
+
+.reader-toolbar a:hover {
+  border-color: var(--reader-accent);
+  color: var(--reader-accent);
+}
+
+.reader-toolbar > span {
+  opacity: 0.7;
+}
+
+.reader-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(40px, 6vw, 94px);
+  align-items: start;
+  padding-top: clamp(34px, 5vw, 66px);
+}
+
+.reader-info {
+  position: relative;
+  z-index: 3;
+  max-width: 610px;
+  align-self: center;
+  padding: clamp(28px, 4vw, 54px);
+  border: 2px solid currentColor;
+  background: var(--reader-panel);
+  box-shadow: 10px 11px 0 color-mix(in srgb, var(--reader-accent) 35%, transparent);
+}
+
+.reader-info::before {
+  position: absolute;
+  top: -20px;
+  left: 32px;
+  width: 112px;
+  height: 28px;
+  background: var(--reader-secondary);
+  content: "";
+  opacity: 0.88;
+  transform: rotate(-2deg);
+}
+
+.reader-kicker {
+  color: var(--reader-accent);
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+}
+
+.reader-number {
+  margin-top: 17px;
+  color: var(--reader-accent);
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(68px, 7vw, 108px);
+  line-height: 0.72;
+  opacity: 0.3;
+}
+
+.reader-info h1 {
+  margin: 22px 0 0;
+  font-family: "ZCOOL XiaoWei", "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(35px, 4.1vw, 64px);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: 0.045em;
+}
+
+.reader-info h1[data-long="true"] {
+  font-size: clamp(29px, 3.3vw, 50px);
+}
+
+.reader-lead {
+  margin: 23px 0 0;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 13px;
+  line-height: 2;
+  letter-spacing: 0.045em;
+  opacity: 0.82;
+}
+
+.reader-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 24px 0 0;
+  padding-top: 15px;
+  border-top: 1px solid currentColor;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.17em;
+}
+
+.reader-meta div {
+  display: flex;
+  gap: 8px;
+}
+
+.reader-meta div + div::before {
+  content: "·";
+  opacity: 0.5;
+}
+
+.reader-meta dt {
+  opacity: 0.55;
+}
+
+.reader-meta dd {
+  margin: 0;
+  color: var(--reader-accent);
+}
+
+.reader-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 29px;
+}
+
+.reader-controls button,
+.reader-controls a {
+  min-height: 45px;
+  padding: 12px 13px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.17em;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.reader-controls button:hover,
+.reader-controls button:focus-visible,
+.reader-controls a:hover,
+.reader-controls a:focus-visible {
+  border-color: var(--reader-accent);
+  background: var(--reader-accent);
+  color: #fff8e9;
+  outline: 0;
+}
+
+.reader-tip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 17px 0 0;
+  color: var(--reader-accent);
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.reader-tip::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--reader-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--reader-accent) 22%, transparent);
+  content: "";
+  animation: reader-pulse 1.6s ease-in-out infinite;
+}
+
+.phone-stage {
+  position: sticky;
+  z-index: 5;
+  top: 95px;
+  width: max-content;
+  justify-self: end;
+  text-align: center;
+}
+
+.phone-device {
+  position: relative;
+  height: clamp(740px, calc(100svh - 126px), 890px);
+  aspect-ratio: 819 / 1672;
+  border-radius: 58px;
+  background: #fff;
+  box-shadow: 0 30px 65px rgba(25, 20, 17, 0.28);
+  isolation: isolate;
+}
+
+.phone-frame-image {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.phone-appbar {
+  position: absolute;
+  z-index: 4;
+  top: 7.2%;
+  right: 8%;
+  left: 7.7%;
+  display: grid;
+  height: 5.1%;
+  grid-template-columns: 28px 1fr 28px;
+  align-items: center;
+  padding: 0 5px;
+  background: #fff;
+  color: #171717;
+  font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+  font-size: 11px;
+}
+
+.phone-appbar span {
+  font-size: 21px;
+  line-height: 1;
+  text-align: center;
+}
+
+.phone-appbar b {
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.phone-screen-scroll {
+  position: absolute;
+  z-index: 2;
+  top: 12.4%;
+  right: 4.4%;
+  bottom: 2.4%;
+  left: 5.8%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-radius: 0 0 43px 43px;
+  background: #fff;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--reader-accent) transparent;
+  scrollbar-width: thin;
+}
+
+.phone-screen-scroll:focus-visible {
+  outline: 2px solid var(--reader-accent);
+  outline-offset: -2px;
+}
+
+.phone-screen-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.phone-screen-scroll::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: var(--reader-accent);
+}
+
+.phone-screen-scroll img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  transition: opacity 180ms ease;
+}
+
+.phone-screen-scroll.is-loading img {
+  opacity: 0;
+}
+
+.phone-loading {
+  position: absolute;
+  z-index: 2;
+  top: 42%;
+  right: 0;
+  left: 0;
+  color: var(--reader-accent);
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.17em;
+  text-align: center;
+}
+
+.phone-screen-scroll:not(.is-loading) .phone-loading {
+  display: none;
+}
+
+.phone-home-indicator {
+  position: absolute;
+  z-index: 4;
+  right: 34%;
+  bottom: 1%;
+  left: 34%;
+  height: 4px;
+  border-radius: 4px;
+  background: #161616;
+}
+
+.phone-progress {
+  width: 78%;
+  height: 4px;
+  margin: 14px auto 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.phone-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--reader-accent);
+  transition: width 90ms linear;
+}
+
+.phone-scroll-hint {
+  margin: 9px 0 0;
+  color: currentColor;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  opacity: 0.62;
+}
+
+.reader-mobile-nav {
+  display: grid;
+  max-width: 760px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 58px auto 0;
+}
+
+.reader-mobile-nav button,
+.reader-mobile-nav a {
+  min-height: 62px;
+  padding: 12px 17px;
+  border: 1px solid currentColor;
+  background: var(--reader-panel);
+  color: var(--reader-ink);
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+}
+
+.reader-mobile-nav a {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+@keyframes reader-pulse {
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+/* Shared transition curtain ------------------------------------------------- */
+
+.wechat-transition {
+  position: fixed;
+  z-index: 430;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--cinema-red);
+  color: #fff5e2;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 360ms ease;
+}
+
+.wechat-transition.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wechat-transition div {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 11px;
+  padding: 24px 40px;
+  border: 3px solid currentColor;
+  background: rgba(120, 26, 21, 0.26);
+  text-align: center;
+}
+
+.wechat-transition div::before,
+.wechat-transition div::after {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+  background: var(--cinema-red);
+  content: "";
+  transform: translateY(-50%);
+}
+
+.wechat-transition div::before {
+  left: -13px;
+}
+
+.wechat-transition div::after {
+  right: -13px;
+}
+
+.wechat-transition span {
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+}
+
+.wechat-transition b {
+  font-family: "ZCOOL XiaoWei", "Noto Serif SC", serif;
+  font-size: clamp(27px, 4vw, 52px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.wechat-transition small {
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 1120px) {
+  .cinema-hero {
+    grid-template-columns: minmax(0, 0.9fr) minmax(390px, 1.1fr);
+  }
+
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr) 230px;
+  }
+
+  .about-art {
+    display: none;
+  }
+
+  .reader-stage {
+    gap: 34px;
+  }
+
+  .reader-info {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 820px) {
+  .wechat-project-page .chapter-nav {
+    display: none;
+  }
+
+  .wechat-project-page .site-header {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .wechat-project-page .issue-meta {
+    display: none;
+  }
+
+  .wechat-main {
+    padding-top: 64px;
+  }
+
+  .cinema-hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 50px;
+    padding: 58px 20px 54px;
+  }
+
+  .cinema-hero h1 {
+    font-size: clamp(57px, 18vw, 102px);
+  }
+
+  .cinema-hero__en {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .cinema-hero__tagline {
+    font-size: 20px;
+  }
+
+  .cinema-art {
+    width: 100%;
+    max-width: 520px;
+    justify-self: center;
+  }
+
+  .cinema-ticket {
+    right: 0;
+    width: 160px;
+  }
+
+  .wechat-about,
+  .now-showing {
+    padding: 67px 20px 75px;
+  }
+
+  .wechat-section-head {
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    margin-bottom: 34px;
+  }
+
+  .wechat-section-head > span:last-child {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 29px;
+  }
+
+  .about-copy {
+    padding: 27px 22px 29px;
+  }
+
+  .about-art {
+    display: block;
+    min-height: 280px;
+    order: 3;
+  }
+
+  .about-projector {
+    max-width: 235px;
+  }
+
+  .about-qr {
+    width: min(100%, 280px);
+    justify-self: center;
+  }
+
+  .programme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 15px;
+  }
+
+  .programme-card--1,
+  .programme-card--2,
+  .programme-card--3,
+  .programme-card--4,
+  .programme-card--5,
+  .programme-card--6,
+  .programme-card--7,
+  .programme-card--8 {
+    display: flex;
+    grid-column: auto;
+    margin-top: 0;
+  }
+
+  .programme-card--1,
+  .programme-card--8 {
+    grid-column: 1 / -1;
+  }
+
+  .programme-card--1 .programme-card__cover,
+  .programme-card--8 .programme-card__cover {
+    height: auto;
+    min-height: 330px;
+    border-right: 0;
+    border-bottom: 2px solid #25262a;
+  }
+
+  .programme-card__cover {
+    min-height: 250px;
+  }
+
+  .programme-card__copy h3,
+  .programme-card--1 .programme-card__copy h3,
+  .programme-card--8 .programme-card__copy h3 {
+    font-size: 28px;
+  }
+
+  .wechat-end {
+    padding: 47px 20px 51px;
+  }
+
+  .wechat-project-page .site-footer {
+    margin: 0 20px;
+    grid-template-columns: 1fr;
+    gap: 23px;
+    text-align: left;
+  }
+
+  .wechat-project-page .footer-contact {
+    text-align: left;
+  }
+
+  .reader-main {
+    min-height: auto;
+    padding: 19px 20px 57px;
+  }
+
+  .reader-toolbar {
+    font-size: 9px;
+  }
+
+  .reader-toolbar > span {
+    display: none;
+  }
+
+  .reader-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding-top: 29px;
+  }
+
+  .reader-info {
+    width: 100%;
+    max-width: none;
+    align-self: auto;
+    padding: 26px 20px 25px;
+    box-shadow: 7px 8px 0 color-mix(in srgb, var(--reader-accent) 32%, transparent);
+  }
+
+  .reader-info h1,
+  .reader-info h1[data-long="true"] {
+    font-size: clamp(29px, 8vw, 43px);
+  }
+
+  .reader-lead {
+    font-size: 12px;
+  }
+
+  .reader-tip {
+    display: none;
+  }
+
+  .phone-stage {
+    position: static;
+    width: 100%;
+    justify-self: auto;
+    text-align: left;
+  }
+
+  .phone-device {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: 0 15px 40px rgba(25, 20, 17, 0.18);
+  }
+
+  .phone-frame-image,
+  .phone-appbar,
+  .phone-home-indicator,
+  .phone-progress,
+  .phone-scroll-hint {
+    display: none;
+  }
+
+  .phone-screen-scroll {
+    position: static;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    border-radius: 0;
+    background: #fff;
+    overscroll-behavior: auto;
+  }
+
+  .phone-screen-scroll img {
+    width: 100%;
+  }
+
+  .phone-loading {
+    position: static;
+    padding: 80px 15px;
+  }
+
+  .reader-mobile-nav {
+    margin-top: 35px;
+  }
+}
+
+@media (max-width: 560px) {
+  .cinema-hero h1 {
+    font-size: clamp(54px, 17vw, 84px);
+  }
+
+  .cinema-art {
+    aspect-ratio: 1 / 0.98;
+  }
+
+  .retro-tv {
+    width: 91%;
+    height: 62%;
+  }
+
+  .tv-screen {
+    width: 78%;
+  }
+
+  .cinema-ticket {
+    right: 0;
+    bottom: 1%;
+  }
+
+  .wechat-section-head__no {
+    font-size: 44px;
+  }
+
+  .wechat-section-head h2 {
+    font-size: 44px;
+  }
+
+  .programme-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .programme-card--1,
+  .programme-card--8 {
+    grid-column: 1;
+  }
+
+  .programme-card__cover,
+  .programme-card--1 .programme-card__cover,
+  .programme-card--8 .programme-card__cover {
+    min-height: 300px;
+  }
+
+  .programme-card__copy {
+    padding: 20px 17px 21px;
+  }
+
+  .programme-card__copy h3,
+  .programme-card--1 .programme-card__copy h3,
+  .programme-card--8 .programme-card__copy h3 {
+    font-size: 26px;
+  }
+
+  .reader-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .reader-mobile-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .reader-mobile-nav a {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-marquee__track,
+  .about-projector::before,
+  .reel-top,
+  .reader-tip::before {
+    animation: none;
+  }
+
+  .wechat-transition {
+    transition-duration: 0.01ms;
+  }
+}
